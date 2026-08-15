@@ -1,0 +1,67 @@
+.trend-chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 20px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.trend-chart-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.trend-chart-head p {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.trend-chart-body {
+  margin-top: 16px;
+}
+
+.chart-tooltip {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.chart-tooltip-label {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--heading);
+  font-size: 0.85rem;
+}
+
+.chart-tooltip p {
+  margin: 2px 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.chart-grid-wide {
+  grid-column: 1 / -1;
+}
+
+.chart-empty {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+}
+
+.pie-chart-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pie-legend-label {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}

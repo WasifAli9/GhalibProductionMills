@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mill-control-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mill
+      POSTGRES_PASSWORD: mill
+      POSTGRES_DB: mill_control
+    ports:
+      - "5433:5432"
+    volumes:
+      - mill_pgdata:/var/lib/postgresql/data
+
+volumes:
+  mill_pgdata:

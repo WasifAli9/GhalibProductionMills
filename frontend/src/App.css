@@ -1,0 +1,4 @@
+/* App-level layout helpers — page styles live in component CSS files */
+#root {
+  min-height: 100vh;
+}

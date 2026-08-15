@@ -1,0 +1,220 @@
+:root,
+[data-theme="light"] {
+  --primary: #0d9488;
+  --light-teal: #14b8a6;
+  --chart-cyan: #06b6d4;
+  --soft-bg: #edfaf8;
+  --primary-soft: #ccfbf1;
+  --white: #ffffff;
+  --text: #0f172a;
+  --text-teal: #115e59;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --heading: #0f172a;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-elevated: #ffffff;
+  --surface-muted: rgba(255, 255, 255, 0.72);
+  --border: rgba(13, 148, 136, 0.14);
+  --border-strong: rgba(13, 148, 136, 0.28);
+  --input-bg: #ffffff;
+  --input-border: rgba(17, 94, 89, 0.18);
+  --nav-pill-bg: rgba(204, 251, 241, 0.45);
+  --off: #dc2626;
+  --off-soft: #fee2e2;
+  --shadow: 0 18px 50px rgba(13, 148, 136, 0.14);
+  --shadow-sm: 0 8px 24px rgba(13, 148, 136, 0.08);
+  --shadow-md: 0 16px 40px rgba(13, 148, 136, 0.12);
+  --radius: 18px;
+  --bg-gradient-a: #ccfbf1;
+  --bg-gradient-b: #99f6e4;
+  --error-bg: #fee2e2;
+  --error-text: #991b1b;
+  --success-bg: #ccfbf1;
+}
+
+[data-theme="dark"] {
+  --primary: #14b8a6;
+  --light-teal: #2dd4bf;
+  --chart-cyan: #22d3ee;
+  --soft-bg: #0b1120;
+  --primary-soft: rgba(20, 184, 166, 0.15);
+  --white: #f8fafc;
+  --text: #f1f5f9;
+  --text-teal: #99f6e4;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --heading: #f8fafc;
+  --surface: rgba(30, 41, 59, 0.85);
+  --surface-elevated: #1e293b;
+  --surface-muted: rgba(30, 41, 59, 0.65);
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --input-bg: #0f172a;
+  --input-border: rgba(148, 163, 184, 0.2);
+  --nav-pill-bg: rgba(15, 23, 42, 0.75);
+  --off: #f87171;
+  --off-soft: rgba(248, 113, 113, 0.15);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --bg-gradient-a: rgba(20, 184, 166, 0.12);
+  --bg-gradient-b: rgba(34, 211, 238, 0.08);
+  --error-bg: rgba(248, 113, 113, 0.15);
+  --error-text: #fca5a5;
+  --success-bg: rgba(20, 184, 166, 0.15);
+}
+
+:root {
+  font-family: "Outfit", system-ui, sans-serif;
+  color: var(--text-teal);
+  background: var(--soft-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, var(--bg-gradient-a) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, var(--bg-gradient-b) 0%, transparent 45%),
+    radial-gradient(ellipse 50% 35% at 50% 100%, var(--bg-gradient-a) 0%, transparent 50%),
+    var(--soft-bg);
+  color: var(--text-teal);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Sora", "Outfit", sans-serif;
+  color: var(--heading);
+}
+
+input,
+textarea,
+select {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text);
+}
+
+@keyframes float-orb {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -22px) scale(1.08);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes status-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(20, 184, 166, 0);
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes grid-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
