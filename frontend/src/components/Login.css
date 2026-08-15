@@ -102,15 +102,51 @@
   animation-delay: 0.12s;
 }
 
-.brand-mark {
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  animation: fade-up 0.7s ease both;
+}
+
+.brand-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.brand-ghalib {
   font-family: "Sora", sans-serif;
   font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin: 0 0 18px;
-  font-size: 0.85rem;
-  animation: fade-up 0.7s ease both;
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+  color: #0b2c5c;
+  letter-spacing: -0.02em;
+}
+
+.brand-intl {
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.58rem, 1.05vw, 0.78rem);
+  color: #0b2c5c;
+  letter-spacing: 0.28em;
+  text-transform: none;
+  margin-top: 4px;
+}
+
+[data-theme="dark"] .brand-ghalib,
+[data-theme="dark"] .brand-intl {
+  color: #e8eef7;
 }
 
 .login-hero h1 {

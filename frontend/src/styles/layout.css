@@ -6,6 +6,14 @@
   animation: fade-in 0.45s ease;
 }
 
+@media (max-width: 720px) {
+  .dash {
+    --page-gutter: 16px;
+    padding-bottom: 88px;
+  }
+}
+
+
 .page-head {
   margin: 12px 0 16px;
 }

@@ -39,27 +39,40 @@ export default function MachineCard({ machine, canControl, index, onToggle }) {
     }
   }
 
+  const statusPill = (
+    <div className={`status-pill ${isOn ? "on" : "off"}`}>
+      <span className={`status-dot ${isOn ? "on" : "off"}`} aria-hidden="true" />
+      {isOn ? "RUNNING" : "STOPPED"}
+    </div>
+  )
+
   return (
     <article
       className={`machine-card ${isOn ? "is-on" : "is-off"}`}
       style={{ animationDelay: `${0.05 * index}s` }}
     >
       <div className="machine-top">
-        <div>
-          <p className="machine-code">{machine.code}</p>
-          <h3>{machine.name}</h3>
-          <p className="machine-loc">{machine.hallName || "Unassigned Hall"}</p>
-        </div>
-        <div className="status-block">
-          <div className={`status-pill ${isOn ? "on" : "off"}`}>
-            <span className={`status-dot ${isOn ? "on" : "off"}`} aria-hidden="true" />
-            {isOn ? "RUNNING" : "STOPPED"}
+        <div className="machine-heading">
+          <div className="machine-title-row">
+            <p className="machine-code">{machine.code}</p>
+            <div className="status-pill-slot mobile-only">{statusPill}</div>
           </div>
+          <h3>{machine.name}</h3>
+          <p className="machine-loc">
+            {machine.hallName || "Unassigned Hall"}
+            <span className="machine-loc-time">
+              {" "}
+              · {formatTime(machine.updatedAt || machine.stoppageStartedAt)}
+            </span>
+          </p>
+        </div>
+        <div className="status-block desktop-only">
+          {statusPill}
           {!isOn && reasonLabel ? <p className="status-reason">{reasonLabel}</p> : null}
         </div>
       </div>
 
-      <div className="machine-visual" aria-hidden="true">
+      <div className="machine-visual desktop-only" aria-hidden="true">
         <div className="ring ring-1" />
         <div className="ring ring-2" />
         <div className={`core ${isOn ? "core-on" : "core-off"}`}>
@@ -69,8 +82,27 @@ export default function MachineCard({ machine, canControl, index, onToggle }) {
         </div>
       </div>
 
+      <div className="machine-detail-row mobile-only">
+        <p className="machine-detail-reason">
+          {isOn ? "Running normally" : reasonLabel || "No reason recorded"}
+        </p>
+        {isOn ? (
+          <div className="stop-duration-pill detail-pill">
+            <span>Started by {formatUserLabel(machine.updatedBy, machine.updatedByRole)}</span>
+          </div>
+        ) : stoppedFor ? (
+          <button type="button" className="stop-duration-pill detail-pill" onClick={copyStoppageInfo}>
+            <span>{stoppedFor}</span>
+          </button>
+        ) : (
+          <div className="stop-duration-pill detail-pill">
+            <span>Just stopped</span>
+          </div>
+        )}
+      </div>
+
       {!isOn && stoppedFor ? (
-        <div className="stop-duration-pill">
+        <div className="stop-duration-pill desktop-only">
           <span>{stoppedFor}</span>
           <button type="button" className="stop-copy-btn" onClick={copyStoppageInfo} aria-label="Copy stoppage details">
             ⧉
@@ -78,7 +110,7 @@ export default function MachineCard({ machine, canControl, index, onToggle }) {
         </div>
       ) : null}
 
-      <div className="machine-meta">
+      <div className="machine-meta desktop-only">
         <div>
           <span>Updated</span>
           <strong>{formatTime(machine.updatedAt || machine.stoppageStartedAt)}</strong>
@@ -91,19 +123,25 @@ export default function MachineCard({ machine, canControl, index, onToggle }) {
 
       {!isOn && machine.comment ? (
         <div className="reason-box">
-          <span>Comment</span>
+          <span className="desktop-only">Comment</span>
           <p>{machine.comment}</p>
         </div>
       ) : isOn ? (
-        <div className="reason-box muted">
+        <div className="reason-box muted desktop-only">
           <span>Status Note</span>
           <p>Running Normally</p>
         </div>
       ) : !reasonLabel ? (
-        <div className="reason-box muted off-empty">
+        <div className="reason-box muted off-empty desktop-only">
           <span>Status Note</span>
           <p>No Reason Recorded</p>
         </div>
+      ) : null}
+
+      {!isOn && !machine.comment ? (
+        <p className="machine-stopped-by mobile-only">
+          Stopped by {formatUserLabel(machine.updatedBy, machine.updatedByRole)}
+        </p>
       ) : null}
 
       {canControl ? (

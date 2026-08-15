@@ -78,7 +78,13 @@ export default function Login() {
       </div>
 
       <section className="login-hero">
-        <p className="brand-mark">ONGRID</p>
+        <div className="brand-lockup">
+          <img src="/logo.jpg" alt="Ghalib International" className="brand-logo" />
+          <p className="brand-name">
+            <span className="brand-ghalib">Ghalib</span>
+            <span className="brand-intl">International</span>
+          </p>
+        </div>
         <h1>
           Staff Access
           <span> For Mill Control.</span>

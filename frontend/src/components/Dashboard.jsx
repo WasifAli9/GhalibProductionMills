@@ -115,9 +115,10 @@ export default function Dashboard() {
       <Breadcrumbs />
 
       <section className="dash-hero">
-        <div>
+        <div className="dash-hero-copy">
           <p className="eyebrow">Live Mill Overview</p>
-          <h1>{canControl ? "Control Your Mills" : "Monitor Mill Status"}</h1>
+          <h1 className="dash-title-desktop">{canControl ? "Control Your Mills" : "Monitor Mill Status"}</h1>
+          <h1 className="dash-title-mobile">{canControl ? "Mills" : "Monitor"}</h1>
           <p className="sub">
             {canControl
               ? "Stop a mill only with a category, reason, and optional comment."
@@ -126,12 +127,18 @@ export default function Dashboard() {
         </div>
 
         <div className="dash-hero-side">
-          <div className="live-indicator" role="status" aria-live="polite">
-            <div className="live-indicator-row">
-              <span className="live-dot" aria-hidden="true" />
-              <strong>LIVE</strong>
+          <div className="dash-top-meta">
+            <div className="live-indicator" role="status" aria-live="polite">
+              <div className="live-indicator-row">
+                <span className="live-dot" aria-hidden="true" />
+                <strong>LIVE</strong>
+              </div>
+              <p>Last sync: {lastSyncLabel}</p>
             </div>
-            <p>Last sync: {lastSyncLabel}</p>
+            <div className="mini-stats" aria-label="Mill counts">
+              <span className="mini-stat on">{stats.running} run</span>
+              <span className="mini-stat off">{stats.stopped} stop</span>
+            </div>
           </div>
 
           <div className="stat-strip">
@@ -152,11 +159,11 @@ export default function Dashboard() {
       </section>
 
       <section className="mill-controls" aria-label="Mill filters">
-        <div className="mill-control-group">
+        <div className="mill-control-group mill-control-view">
           <span className="mill-control-label">View</span>
           <div className="mill-segment">
             {[
-              ["all", "All"],
+              ["all", `All (${stats.total})`],
               ["on", "Running"],
               ["off", "Stopped"],
             ].map(([key, label]) => (
@@ -172,37 +179,39 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <div className="mill-control-group">
-          <label className="mill-control-label" htmlFor="hall-filter">
-            Hall
-          </label>
-          <select
-            id="hall-filter"
-            className="mill-select"
-            value={hallFilter}
-            onChange={(e) => setHallFilter(e.target.value)}
-          >
-            <option value="all">All Halls</option>
-            {halls.map((hall) => (
-              <option key={hall} value={hall}>
-                {hall}
-              </option>
-            ))}
-          </select>
-        </div>
+        <div className="mill-control-row">
+          <div className="mill-control-group mill-control-search">
+            <label className="mill-control-label" htmlFor="mill-search">
+              Search
+            </label>
+            <input
+              id="mill-search"
+              type="search"
+              className="mill-search"
+              placeholder="Search mills"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
 
-        <div className="mill-control-group mill-control-search">
-          <label className="mill-control-label" htmlFor="mill-search">
-            Search
-          </label>
-          <input
-            id="mill-search"
-            type="search"
-            className="mill-search"
-            placeholder="Search mill…"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+          <div className="mill-control-group mill-control-hall">
+            <label className="mill-control-label" htmlFor="hall-filter">
+              Hall
+            </label>
+            <select
+              id="hall-filter"
+              className="mill-select"
+              value={hallFilter}
+              onChange={(e) => setHallFilter(e.target.value)}
+            >
+              <option value="all">All Halls</option>
+              {halls.map((hall) => (
+                <option key={hall} value={hall}>
+                  {hall}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </section>
 

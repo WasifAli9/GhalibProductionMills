@@ -56,40 +56,48 @@ export default function AppNav() {
 
   const links = NAV_ITEMS.filter((item) => !item.need || auth[item.need])
 
+  const pills = (
+    <nav className="nav-pills" aria-label="Main">
+      {links.map((item) => (
+        <NavLink
+          key={item.to}
+          to={item.to}
+          end={item.to === "/"}
+          className={({ isActive }) => (isActive ? "nav-pill active" : "nav-pill")}
+        >
+          <NavIcon name={item.icon} />
+          <span>{item.label}</span>
+        </NavLink>
+      ))}
+    </nav>
+  )
+
   return (
-    <header className="app-nav">
-      <NavLink to="/" className="nav-brand">
-        <span className="logo-mark">ON</span>
-        <div>
-          <strong>ONGRID</strong>
-          <p>Mill Control Desk</p>
+    <>
+      <header className="app-nav">
+        <NavLink to="/" className="nav-brand">
+          <img src="/logo.jpg" alt="" className="nav-logo" />
+          <div className="nav-brand-text">
+            <strong className="brand-ghalib">Ghalib</strong>
+            <span className="brand-intl">International</span>
+          </div>
+        </NavLink>
+
+        <div className="nav-pills-desktop">{pills}</div>
+
+        <div className="nav-end">
+          <ThemeToggle />
+          {isLoggedIn ? (
+            <ProfileMenu />
+          ) : (
+            <NavLink to="/login" className="nav-login">
+              Login
+            </NavLink>
+          )}
         </div>
-      </NavLink>
+      </header>
 
-      <nav className="nav-pills" aria-label="Main">
-        {links.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.to === "/"}
-            className={({ isActive }) => (isActive ? "nav-pill active" : "nav-pill")}
-          >
-            <NavIcon name={item.icon} />
-            <span>{item.label}</span>
-          </NavLink>
-        ))}
-      </nav>
-
-      <div className="nav-end">
-        <ThemeToggle />
-        {isLoggedIn ? (
-          <ProfileMenu />
-        ) : (
-          <NavLink to="/login" className="nav-login">
-            Login
-          </NavLink>
-        )}
-      </div>
-    </header>
+      <div className="nav-pills-mobile">{pills}</div>
+    </>
   )
 }
