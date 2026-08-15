@@ -4,7 +4,6 @@ import { api } from "../api/client"
 import { useAuth } from "../context/AuthContext"
 import { useToast } from "../context/ToastContext"
 import AppNav from "./AppNav"
-import Breadcrumbs from "./Breadcrumbs"
 import MachineCard from "./MachineCard"
 import OffReasonModal from "./OffReasonModal"
 import { EmptyState, ErrorState, LoadingState } from "./ui/StateViews"
@@ -112,7 +111,6 @@ export default function Dashboard() {
   return (
     <div className="dash">
       <AppNav />
-      <Breadcrumbs />
 
       <section className="dash-hero">
         <div className="dash-hero-copy">
